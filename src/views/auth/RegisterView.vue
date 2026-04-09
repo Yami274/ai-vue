@@ -1,5 +1,8 @@
 <template>
+<<<<<<< HEAD
   <!-- 注册页：填写基础信息并创建账号。 -->
+=======
+>>>>>>> f6542e7 (first-version)
   <div class="container">
     <div class="title">
       <div class="title-text">
@@ -61,7 +64,10 @@
 </template>
 
 <script setup>
+<<<<<<< HEAD
 // 注册页脚本：表单校验、注册请求与注册成功后的跳转。
+=======
+>>>>>>> f6542e7 (first-version)
 import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
@@ -153,7 +159,10 @@ const handleRegister = async () => {
 </script>
 
 <style scoped lang="scss">
+<<<<<<< HEAD
 /* 注册页样式：定义表单容器、标题与按钮间距。 */
+=======
+>>>>>>> f6542e7 (first-version)
 .container {
   width: 384px;
 

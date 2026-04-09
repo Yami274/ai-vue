@@ -1,5 +1,8 @@
 <template>
+<<<<<<< HEAD
   <!-- AI 咨询页：左侧会话与情绪，右侧聊天窗口。 -->
+=======
+>>>>>>> f6542e7 (first-version)
   <div class="consultation-container">
     <aside class="sidebar">
       <section class="ai-assistant-info">
@@ -123,22 +126,54 @@
 </template>
 
 <script setup>
+<<<<<<< HEAD
 // 咨询页脚本：加载会话、发送消息、流式接收回复、删除和重试。
 import { nextTick, onMounted, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Promotion } from '@element-plus/icons-vue'
 import { useConsultationStore } from '../../stores/consultation'
+=======
+import { nextTick, onMounted, ref } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { Promotion } from '@element-plus/icons-vue'
+import {
+  createSessionRequest,
+  deleteSessionRequest,
+  getConsultationSessionsRequest,
+  getSessionEmotionRequest,
+  getSessionMessagesRequest,
+  pickResponseData,
+  streamChatRequest
+} from '../../utils/request'
+>>>>>>> f6542e7 (first-version)
 import robotFillIcon from '../../assets/images/robot-fill.png'
 import robotIcon from '../../assets/images/机器人.png'
 import userIcon from '../../assets/images/users.png'
 
+<<<<<<< HEAD
 const consultationStore = useConsultationStore()
 const { sessionsLoading, messagesLoading, creatingSession, sending, sessions, messages, activeSessionId, emotionInfo } =
   storeToRefs(consultationStore)
 
 const chatInput = ref('')
 const messageContainerRef = ref(null)
+=======
+const sessionsLoading = ref(false)
+const messagesLoading = ref(false)
+const creatingSession = ref(false)
+const sending = ref(false)
+const sessions = ref([])
+const messages = ref([])
+const chatInput = ref('')
+const activeSessionId = ref('')
+const messageContainerRef = ref(null)
+const lastFailedMessage = ref('')
+const emotionInfo = ref({
+  name: '平静',
+  score: 80
+})
+>>>>>>> f6542e7 (first-version)
 
 const formatTime = (time) => {
   if (!time) {
@@ -160,26 +195,99 @@ const scrollToBottom = async () => {
   }
 }
 
+<<<<<<< HEAD
 const loadSessions = async () => {
   try {
     await consultationStore.loadSessions()
     await scrollToBottom()
   } catch (error) {
     ElMessage.error(error?.message || '加载会话列表失败')
+=======
+const parseSessions = (res) => {
+  const data = pickResponseData(res) || {}
+  const records = data.records || data.list || data.items || (Array.isArray(data) ? data : [])
+  sessions.value = records.map((item, index) => ({
+    ...item,
+    id: item.id || item.sessionId || `session-${index}`,
+    title: item.sessionTitle || item.title || '未命名会话',
+    preview: item.lastMessage || item.summary || item.preview || ''
+  }))
+}
+
+const parseMessages = (res) => {
+  const data = pickResponseData(res) || {}
+  const list = data.records || data.list || data.items || (Array.isArray(data) ? data : [])
+  messages.value = list.map((item, index) => {
+    const roleValue = item.role || item.sender || item.senderType || item.messageType || ''
+    const role = String(roleValue).toLowerCase().includes('user') || roleValue === 1 ? 'user' : 'ai'
+    return {
+      id: item.id || `${role}-${index}`,
+      role,
+      content: item.content || item.messageContent || item.text || '',
+      time: item.createTime || item.timestamp || Date.now()
+    }
+  })
+}
+
+const loadSessions = async () => {
+  try {
+    sessionsLoading.value = true
+    const res = await getConsultationSessionsRequest({ pageNum: 1, pageSize: 20 })
+    parseSessions(res)
+    if (!activeSessionId.value && sessions.value.length) {
+      await handleSelectSession(sessions.value[0])
+    }
+  } catch (error) {
+    ElMessage.error(error?.message || '加载会话列表失败')
+  } finally {
+    sessionsLoading.value = false
+  }
+}
+
+const loadEmotion = async (sessionId) => {
+  try {
+    const res = await getSessionEmotionRequest(sessionId)
+    const data = pickResponseData(res) || {}
+    emotionInfo.value = {
+      name: data.dominantEmotion || data.emotionName || '平静',
+      score: data.moodScore || data.score || 80
+    }
+  } catch {
+    emotionInfo.value = { name: '平静', score: 80 }
+>>>>>>> f6542e7 (first-version)
   }
 }
 
 const handleSelectSession = async (session) => {
+<<<<<<< HEAD
   try {
     await consultationStore.selectSession(session)
     await scrollToBottom()
   } catch (error) {
     ElMessage.error(error?.message || '加载会话消息失败')
+=======
+  if (!session?.id) {
+    return
+  }
+  activeSessionId.value = session.id
+
+  try {
+    messagesLoading.value = true
+    const res = await getSessionMessagesRequest(session.id)
+    parseMessages(res)
+    await loadEmotion(session.id)
+    await scrollToBottom()
+  } catch (error) {
+    ElMessage.error(error?.message || '加载会话消息失败')
+  } finally {
+    messagesLoading.value = false
+>>>>>>> f6542e7 (first-version)
   }
 }
 
 const handleCreateSession = async () => {
   try {
+<<<<<<< HEAD
     await consultationStore.createSession()
     ElMessage.success('会话已创建')
     await scrollToBottom()
@@ -188,6 +296,51 @@ const handleCreateSession = async () => {
   }
 }
 
+=======
+    creatingSession.value = true
+    const now = new Date()
+    const payload = {
+      initialMessage: '你好，我想聊聊最近的状态。',
+      sessionTitle: `${now.getMonth() + 1}月${now.getDate()}日咨询`
+    }
+    await createSessionRequest(payload)
+    ElMessage.success('会话已创建')
+    await loadSessions()
+  } catch (error) {
+    ElMessage.error(error?.message || '创建会话失败')
+  } finally {
+    creatingSession.value = false
+  }
+}
+
+const appendLocalUserMessage = (content) => {
+  const message = {
+    id: `user-${Date.now()}`,
+    role: 'user',
+    content,
+    time: Date.now(),
+    sendFailed: false
+  }
+  messages.value.push(message)
+  return message
+}
+
+const appendOrUpdateAiMessage = (delta) => {
+  const last = messages.value[messages.value.length - 1]
+  if (last && last.role === 'ai' && last.id === 'stream-ai') {
+    last.content += delta
+    return
+  }
+
+  messages.value.push({
+    id: 'stream-ai',
+    role: 'ai',
+    content: delta,
+    time: Date.now()
+  })
+}
+
+>>>>>>> f6542e7 (first-version)
 const handleInputKeydown = (event) => {
   if (event.key === 'Enter' && !event.shiftKey) {
     event.preventDefault()
@@ -198,6 +351,7 @@ const handleInputKeydown = (event) => {
 }
 
 const handleSendMessage = async (retryMessage = null) => {
+<<<<<<< HEAD
   try {
     const sourceText = retryMessage?.content ?? chatInput.value
     await consultationStore.sendMessage(sourceText, retryMessage)
@@ -208,21 +362,103 @@ const handleSendMessage = async (retryMessage = null) => {
     await scrollToBottom()
   } catch (error) {
     ElMessage.error(error?.message || '发送失败，请稍后重试')
+=======
+  if (sending.value) {
+    return
+  }
+
+  const sourceText = retryMessage?.content ?? chatInput.value
+  const text = sourceText.trim()
+  if (!text) {
+    ElMessage.warning('请输入内容后再发送')
+    return
+  }
+  if (!activeSessionId.value) {
+    ElMessage.warning('请先创建会话')
+    return
+  }
+
+  let userMessageRef = retryMessage
+
+  try {
+    sending.value = true
+    if (!retryMessage) {
+      userMessageRef = appendLocalUserMessage(text)
+      chatInput.value = ''
+    } else {
+      retryMessage.sendFailed = false
+    }
+
+    lastFailedMessage.value = ''
+    await scrollToBottom()
+
+    await streamChatRequest({
+      sessionId: activeSessionId.value,
+      userMessage: text,
+      onChunk: async (chunk) => {
+        appendOrUpdateAiMessage(chunk)
+        await scrollToBottom()
+      },
+      onDone: async () => {
+        const last = messages.value[messages.value.length - 1]
+        if (last && last.id === 'stream-ai') {
+          last.id = `ai-${Date.now()}`
+        }
+      }
+    })
+
+    await loadSessions()
+    await loadEmotion(activeSessionId.value)
+  } catch (error) {
+    if (userMessageRef) {
+      userMessageRef.sendFailed = true
+      lastFailedMessage.value = text
+    }
+    ElMessage.error(error?.message || '发送失败，请稍后重试')
+  } finally {
+    sending.value = false
+>>>>>>> f6542e7 (first-version)
   }
 }
 
 const handleRetryMessage = async (message) => {
+<<<<<<< HEAD
+=======
+  if (!message?.content) {
+    if (lastFailedMessage.value) {
+      await handleSendMessage({ content: lastFailedMessage.value, sendFailed: true })
+    }
+    return
+  }
+>>>>>>> f6542e7 (first-version)
   await handleSendMessage(message)
 }
 
 const handleDeleteSession = async (session) => {
+<<<<<<< HEAD
+=======
+  if (!session?.id) {
+    return
+  }
+
+>>>>>>> f6542e7 (first-version)
   try {
     await ElMessageBox.confirm('确认删除该会话吗？删除后不可恢复。', '提示', {
       type: 'warning'
     })
+<<<<<<< HEAD
     await consultationStore.deleteSession(session)
     ElMessage.success('会话已删除')
     await scrollToBottom()
+=======
+    await deleteSessionRequest(session.id)
+    ElMessage.success('会话已删除')
+    if (activeSessionId.value === session.id) {
+      activeSessionId.value = ''
+      messages.value = []
+    }
+    await loadSessions()
+>>>>>>> f6542e7 (first-version)
   } catch {
     // 取消删除或删除失败都不再额外提示
   }
@@ -234,7 +470,10 @@ onMounted(() => {
 </script>
 
 <style scoped lang="scss">
+<<<<<<< HEAD
 /* 咨询页样式：控制侧栏、聊天区、消息气泡和输入区视觉。 */
+=======
+>>>>>>> f6542e7 (first-version)
 .consultation-container {
   margin: 0 auto;
   width: 1200px;

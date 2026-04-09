@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { createRouter, createWebHistory } from 'vue-router' // 引入创建路由所需函数。
 import BackendLayout from '../components/BackendLayout.vue' // 后台布局组件。
 import FrontendLayout from '../components/FrontendLayout.vue' // 前台布局组件。
@@ -16,6 +17,25 @@ import AiConsultationView from '../views/consultation/AiConsultationView.vue' //
 import { getStoredToken, getStoredUserRole } from '../utils/request' // 读取本地登录信息的工具函数。
 
 const routes = [ // 路由表：定义每个路径对应哪个页面。
+=======
+import { createRouter, createWebHistory } from 'vue-router'
+import BackendLayout from '../components/BackendLayout.vue'
+import FrontendLayout from '../components/FrontendLayout.vue'
+import AuthLayout from '../components/AuthLayout.vue'
+import HomeView from '../views/HomeView.vue'
+import EmotionDiaryView from '../views/EmotionDiaryView.vue'
+import KnowledgeBaseView from '../views/KnowledgeBaseView.vue'
+import KnowledgeArticleDetailView from '../views/KnowledgeArticleDetailView.vue'
+import LoginView from '../views/auth/LoginView.vue'
+import RegisterView from '../views/auth/RegisterView.vue'
+import DashboardView from '../views/back/DashboardView.vue'
+import ConsultationsView from '../views/back/ConsultationsView.vue'
+import EmotionalView from '../views/back/EmotionalView.vue'
+import KnowledgeManageView from '../views/back/KnowledgeManageView.vue'
+import AiConsultationView from '../views/consultation/AiConsultationView.vue'
+
+const routes = [
+>>>>>>> f6542e7 (first-version)
     {
         path: '/',
         component: FrontendLayout,
@@ -90,6 +110,7 @@ const routes = [ // 路由表：定义每个路径对应哪个页面。
     }
 ]
 
+<<<<<<< HEAD
 const router = createRouter({ // 创建路由实例。
     history: createWebHistory(), // 使用 history 模式（URL 不带 #）。
     routes // 挂载上面的路由表。
@@ -118,3 +139,11 @@ router.beforeEach((to) => { // 全局前置守卫：每次跳转前先做权限�
 })
 
 export default router // 导出路由实例供应用使用。
+=======
+const router = createRouter({
+    history: createWebHistory(),
+    routes
+})
+
+export default router
+>>>>>>> f6542e7 (first-version)

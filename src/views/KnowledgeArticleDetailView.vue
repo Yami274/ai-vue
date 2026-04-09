@@ -1,6 +1,9 @@
 <template>
   <div class="articleDetail-container" v-loading="loading">
+<<<<<<< HEAD
     <!-- 文章详情页：展示单篇文章完整内容。 -->
+=======
+>>>>>>> f6542e7 (first-version)
     <div class="header-section">
       <div class="header-content">
         <img class="header-icon" :src="bookIcon" alt="book" />
@@ -59,7 +62,10 @@
 
 <script setup>
 import { computed, onMounted, ref } from 'vue'
+<<<<<<< HEAD
 // 详情页脚本：根据路由参数读取文章并处理加载状态。
+=======
+>>>>>>> f6542e7 (first-version)
 import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { getKnowledgeArticleDetailRequest, pickResponseData } from '../utils/request'
@@ -138,7 +144,10 @@ onMounted(() => {
 
 <style scoped lang="scss">
 .articleDetail-container {
+<<<<<<< HEAD
 /* 详情页样式：定义内容宽度、标题、正文和元信息。 */
+=======
+>>>>>>> f6542e7 (first-version)
   background: linear-gradient(135deg, #fafbfc 0%, #f7f9fc 50%, #f2f6fa 100%);
 
   .flex-box {

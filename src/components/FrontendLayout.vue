@@ -1,5 +1,8 @@
 <template>
+<<<<<<< HEAD
   <!-- 前台整体布局：头部导航、主体内容和页脚。 -->
+=======
+>>>>>>> f6542e7 (first-version)
   <div class="frontend-layout">
     <el-container>
       <el-header>
@@ -44,19 +47,32 @@
 </template>
 
 <script setup>
+<<<<<<< HEAD
 // 该脚本负责导航数据、登录态判断和退出登录逻辑。
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
+=======
+import { computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { clearToken, getStoredToken } from '../utils/request'
+>>>>>>> f6542e7 (first-version)
 import avatarImage from '../assets/images/user.jpg'
 
 const route = useRoute()
 const router = useRouter()
+<<<<<<< HEAD
 const authStore = useAuthStore()
 
 const avatarUrl = avatarImage
 
 const isLoggedIn = computed(() => authStore.isLoggedIn)
+=======
+
+const avatarUrl = avatarImage
+
+const isLoggedIn = computed(() => Boolean(getStoredToken()))
+>>>>>>> f6542e7 (first-version)
 
 const loggedInNavItems = [
   { label: '首页', path: '/' },
@@ -79,13 +95,20 @@ const navItems = computed(() => {
 })
 
 const handleLogout = () => {
+<<<<<<< HEAD
   authStore.logout()
+=======
+  clearToken()
+>>>>>>> f6542e7 (first-version)
   router.push('/auth/login')
 }
 </script>
 
 <style scoped lang="scss">
+<<<<<<< HEAD
 /* 前台布局样式：控制导航、内容和页脚的视觉与排版。 */
+=======
+>>>>>>> f6542e7 (first-version)
 .frontend-layout {
   background-color: #fff;
   min-height: 100vh;

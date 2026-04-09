@@ -1,6 +1,9 @@
 <template>
   <div class="dashboard-container" v-loading="loading">
+<<<<<<< HEAD
     <!-- 后台看板页：展示统计卡片和趋势图。 -->
+=======
+>>>>>>> f6542e7 (first-version)
     <el-row :gutter="16">
       <el-col :span="6" v-for="item in cards" :key="item.title">
         <el-card>
@@ -34,7 +37,10 @@
 
 <script setup>
 import { onMounted, ref } from 'vue'
+<<<<<<< HEAD
 // 看板脚本：加载后台统计数据并格式化展示。
+=======
+>>>>>>> f6542e7 (first-version)
 import { ElMessage } from 'element-plus'
 import { ChatDotRound, DataAnalysis, User, Sunny } from '@element-plus/icons-vue'
 import { getAdminOverviewRequest } from '../../api/admin'
@@ -110,7 +116,10 @@ onMounted(() => {
 
 <style scoped lang="scss">
 .dashboard-container {
+<<<<<<< HEAD
 /* 看板样式：控制统计卡片和图表区域布局。 */
+=======
+>>>>>>> f6542e7 (first-version)
   .card-content {
     display: flex;
     align-items: center;

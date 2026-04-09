@@ -9,10 +9,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
+<<<<<<< HEAD
     "@microsoft/fetch-event-source": "^2.0.1",
     "axios": "^1.15.0",
     "element-plus": "^2.13.6",
     "pinia": "^3.0.4",
+=======
+    "element-plus": "^2.13.6",
+>>>>>>> f6542e7 (first-version)
     "vue": "^3.5.30",
     "vue-router": "^4.6.4"
   },
