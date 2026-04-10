@@ -1,4 +1,5 @@
 <template>
+  <!-- 前台整体布局：头部导航、主体内容和页脚。 -->
   <div class="frontend-layout">
     <el-container>
       <el-header>
@@ -43,17 +44,19 @@
 </template>
 
 <script setup>
+// 该脚本负责导航数据、登录态判断和退出登录逻辑。
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { clearToken, getStoredToken } from '../utils/request'
+import { useAuthStore } from '../stores/auth'
 import avatarImage from '../assets/images/user.jpg'
 
 const route = useRoute()
 const router = useRouter()
+const authStore = useAuthStore()
 
 const avatarUrl = avatarImage
 
-const isLoggedIn = computed(() => Boolean(getStoredToken()))
+const isLoggedIn = computed(() => authStore.isLoggedIn)
 
 const loggedInNavItems = [
   { label: '首页', path: '/' },
@@ -76,12 +79,13 @@ const navItems = computed(() => {
 })
 
 const handleLogout = () => {
-  clearToken()
+  authStore.logout()
   router.push('/auth/login')
 }
 </script>
 
 <style scoped lang="scss">
+/* 前台布局样式：控制导航、内容和页脚的视觉与排版。 */
 .frontend-layout {
   background-color: #fff;
   min-height: 100vh;

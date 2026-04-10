@@ -1,4 +1,5 @@
 <template>
+  <!-- 首页主视觉区：展示项目介绍和进入咨询按钮。 -->
   <section class="home-container">
     <div class="content">
       <div class="text">
@@ -23,10 +24,12 @@
 </template>
 
 <script setup>
+// 首页逻辑较简单：主要用于静态展示和路由跳转。
 import robotIcon from '../assets/images/机器人.png'
 </script>
 
 <style scoped>
+/* 首页样式：控制首屏布局、文案和插图视觉。 */
 .home-container {
   background:
     linear-gradient(90deg, rgb(74, 156, 140) 0%, rgb(61, 138, 122) 100%),

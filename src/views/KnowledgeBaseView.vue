@@ -1,4 +1,5 @@
 <template>
+  <!-- 知识库页面：展示文章列表、筛选与分页。 -->
   <div class="knowledge-container">
     <div class="header-section">
       <div class="header-content">
@@ -72,6 +73,7 @@
 </template>
 
 <script setup>
+// 知识库脚本：请求列表数据、处理分页和跳转详情。
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
@@ -135,6 +137,7 @@ onMounted(() => {
 </script>
 
 <style scoped lang="scss">
+/* 知识库样式：控制卡片布局、标题和分页区域。 */
 .knowledge-container {
   background: linear-gradient(135deg, #fafbfc 0%, #f7f9fc 50%, #f2f6fa 100%);
 

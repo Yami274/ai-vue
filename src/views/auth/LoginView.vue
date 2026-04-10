@@ -1,4 +1,5 @@
 <template>
+  <!-- 登录页：输入账号密码并提交登录。 -->
   <div class="container">
     <div class="title">
       <div class="title-text">
@@ -26,13 +27,15 @@
 </template>
 
 <script setup>
+// 登录页脚本：表单校验、调用登录接口、登录后跳转。
 import { reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { getStoredUserRole, loginRequest, pickUserRoleFromLoginResponse } from '../../utils/request'
+import { useAuthStore } from '../../stores/auth'
 
 const router = useRouter()
 const route = useRoute()
+const authStore = useAuthStore()
 const formRef = ref(null)
 const submitting = ref(false)
 
@@ -55,8 +58,7 @@ const handleLogin = async () => {
     await formRef.value.validate()
     submitting.value = true
 
-    const loginRes = await loginRequest(formData)
-    const role = pickUserRoleFromLoginResponse(loginRes) || getStoredUserRole()
+    const { role } = await authStore.login(formData)
 
     ElMessage.success('登录成功')
 
@@ -80,6 +82,7 @@ const handleLogin = async () => {
 </script>
 
 <style scoped lang="scss">
+/* 登录页样式：控制标题、表单和底部提示排版。 */
 .container {
   width: 384px;
 

@@ -1,4 +1,5 @@
 <template>
+  <!-- 后台咨询记录页：查看会话列表与消息详情。 -->
   <div>
     <el-row :gutter="16">
       <el-col :span="9">
@@ -66,6 +67,7 @@
 </template>
 
 <script setup>
+// 咨询记录脚本：查询会话、切换会话、加载消息和分页。
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { getAdminConsultationSessionsRequest, getAdminSessionMessagesRequest } from '../../api/admin'
@@ -157,6 +159,7 @@ onMounted(() => {
 </script>
 
 <style scoped lang="scss">
+/* 咨询记录样式：定义会话项和消息详情展示效果。 */
 .session-title {
   font-weight: 500;
   color: #333;

@@ -1,3 +1,4 @@
+/* 全局样式重置：去掉大部分标签的默认边距和内边距，避免不同浏览器表现不一致。 */
 html, body, div, span, object, iframe,
 h1, h2, h3, h4, h5, h6, p, blockquote, pre,
 abbr, address, cite, code,
@@ -19,23 +20,28 @@ time, mark, audio, video {
   background: transparent;
 }
 
+/* 链接默认不显示下划线，具体颜色由各组件自行控制。 */
 a {
   text-decoration: none;
 }
 
+/* 列表项去掉默认小圆点。 */
 li {
   list-style: none;
 }
 
+/* 页面主体占满可视高度，并设置浅灰背景作为全站底色。 */
 body {
   height: 100vh;
   background-color: #f1f4f6;
 }
 
+/* Vue 挂载根节点高度拉满，便于内部布局使用 100% 高度。 */
 #app {
   height: 100%;
 }
 
+/* Element Plus 顶部区域统一样式：高度、阴影和边框。 */
 .el-header {
   height: 50px !important;
   padding: 0 !important;
@@ -43,6 +49,7 @@ body {
   border-bottom: 1px solid transparent;
 }
 
+/* 分页区域样式：上下留白，白底，并把分页按钮右对齐。 */
 .pagination-info {
   padding: 10px 0;
   background-color: #fff;
