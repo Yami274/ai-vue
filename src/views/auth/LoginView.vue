@@ -1,8 +1,4 @@
 <template>
-<<<<<<< HEAD
-  <!-- 登录页：输入账号密码并提交登录。 -->
-=======
->>>>>>> f6542e7 (first-version)
   <div class="container">
     <div class="title">
       <div class="title-text">
@@ -30,17 +26,6 @@
 </template>
 
 <script setup>
-<<<<<<< HEAD
-// 登录页脚本：表单校验、调用登录接口、登录后跳转。
-import { reactive, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { ElMessage } from 'element-plus'
-import { useAuthStore } from '../../stores/auth'
-
-const router = useRouter()
-const route = useRoute()
-const authStore = useAuthStore()
-=======
 import { reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
@@ -48,7 +33,6 @@ import { getStoredUserRole, loginRequest, pickUserRoleFromLoginResponse } from '
 
 const router = useRouter()
 const route = useRoute()
->>>>>>> f6542e7 (first-version)
 const formRef = ref(null)
 const submitting = ref(false)
 
@@ -71,12 +55,8 @@ const handleLogin = async () => {
     await formRef.value.validate()
     submitting.value = true
 
-<<<<<<< HEAD
-    const { role } = await authStore.login(formData)
-=======
     const loginRes = await loginRequest(formData)
     const role = pickUserRoleFromLoginResponse(loginRes) || getStoredUserRole()
->>>>>>> f6542e7 (first-version)
 
     ElMessage.success('登录成功')
 
@@ -100,10 +80,6 @@ const handleLogin = async () => {
 </script>
 
 <style scoped lang="scss">
-<<<<<<< HEAD
-/* 登录页样式：控制标题、表单和底部提示排版。 */
-=======
->>>>>>> f6542e7 (first-version)
 .container {
   width: 384px;
 

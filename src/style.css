@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-/* 全局样式重置：去掉大部分标签的默认边距和内边距，避免不同浏览器表现不一致。 */
-=======
->>>>>>> f6542e7 (first-version)
 html, body, div, span, object, iframe,
 h1, h2, h3, h4, h5, h6, p, blockquote, pre,
 abbr, address, cite, code,
@@ -23,43 +19,23 @@ time, mark, audio, video {
   background: transparent;
 }
 
-<<<<<<< HEAD
-/* 链接默认不显示下划线，具体颜色由各组件自行控制。 */
-=======
->>>>>>> f6542e7 (first-version)
 a {
   text-decoration: none;
 }
 
-<<<<<<< HEAD
-/* 列表项去掉默认小圆点。 */
-=======
->>>>>>> f6542e7 (first-version)
 li {
   list-style: none;
 }
 
-<<<<<<< HEAD
-/* 页面主体占满可视高度，并设置浅灰背景作为全站底色。 */
-=======
->>>>>>> f6542e7 (first-version)
 body {
   height: 100vh;
   background-color: #f1f4f6;
 }
 
-<<<<<<< HEAD
-/* Vue 挂载根节点高度拉满，便于内部布局使用 100% 高度。 */
-=======
->>>>>>> f6542e7 (first-version)
 #app {
   height: 100%;
 }
 
-<<<<<<< HEAD
-/* Element Plus 顶部区域统一样式：高度、阴影和边框。 */
-=======
->>>>>>> f6542e7 (first-version)
 .el-header {
   height: 50px !important;
   padding: 0 !important;
@@ -67,10 +43,6 @@ body {
   border-bottom: 1px solid transparent;
 }
 
-<<<<<<< HEAD
-/* 分页区域样式：上下留白，白底，并把分页按钮右对齐。 */
-=======
->>>>>>> f6542e7 (first-version)
 .pagination-info {
   padding: 10px 0;
   background-color: #fff;

@@ -1,8 +1,4 @@
 <template>
-<<<<<<< HEAD
-  <!-- 认证页布局：左侧品牌介绍，右侧显示登录/注册页面。 -->
-=======
->>>>>>> f6542e7 (first-version)
   <div class="auth-layout">
     <section class="left-section">
       <div class="content">
@@ -25,10 +21,6 @@
 </template>
 
 <style scoped lang="scss">
-<<<<<<< HEAD
-/* 布局样式：控制认证页左右分栏和视觉效果。 */
-=======
->>>>>>> f6542e7 (first-version)
 .auth-layout {
   display: flex;
 

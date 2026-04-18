@@ -1,9 +1,5 @@
 <template>
   <div class="emotion-page">
-<<<<<<< HEAD
-    <!-- 后台情绪日志页：查看、筛选和删除用户日记记录。 -->
-=======
->>>>>>> f6542e7 (first-version)
     <el-card v-loading="loading" shadow="never">
       <h2 class="page-title">情绪日志</h2>
 
@@ -91,10 +87,6 @@
 
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
-<<<<<<< HEAD
-// 情绪日志脚本：加载分页数据、查看详情和执行删除。
-=======
->>>>>>> f6542e7 (first-version)
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { deleteAdminEmotionDiaryRequest, getAdminEmotionDiaryPageRequest } from '../../api/admin'
 import { pickResponseData } from '../../utils/request'
@@ -210,10 +202,6 @@ onMounted(() => {
 
 <style scoped lang="scss">
 .emotion-page {
-<<<<<<< HEAD
-/* 情绪日志样式：定义详情弹窗和 AI 分析信息展示。 */
-=======
->>>>>>> f6542e7 (first-version)
   .page-title {
     margin: 0 0 16px;
     font-size: 34px;

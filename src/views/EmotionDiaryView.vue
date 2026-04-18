@@ -1,9 +1,5 @@
 <template>
   <div class="emotionDiary-container">
-<<<<<<< HEAD
-    <!-- 情绪日记页：记录当日情绪并提交保存。 -->
-=======
->>>>>>> f6542e7 (first-version)
     <div class="header-section">
       <div class="header-content">
         <el-icon :size="26"><Notebook /></el-icon>
@@ -91,10 +87,6 @@
 
 <script setup>
 import { reactive, ref } from 'vue'
-<<<<<<< HEAD
-// 情绪日记脚本：维护表单状态并提交保存请求。
-=======
->>>>>>> f6542e7 (first-version)
 import { ElMessage } from 'element-plus'
 import { Notebook } from '@element-plus/icons-vue'
 import { upsertEmotionDiaryRequest } from '../utils/request'
@@ -171,10 +163,6 @@ const handleSubmit = async () => {
 
 <style scoped lang="scss">
 .emotionDiary-container {
-<<<<<<< HEAD
-/* 情绪日记样式：定义卡片、表单和结果提示区。 */
-=======
->>>>>>> f6542e7 (first-version)
   background: linear-gradient(135deg, #fafbfc 0%, #f7f9fc 50%, #f2f6fa 100%);
 
   .header-section {

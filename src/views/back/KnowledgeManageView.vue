@@ -1,9 +1,5 @@
 <template>
   <div class="knowledge-manage">
-<<<<<<< HEAD
-    <!-- 后台知识管理页：文章列表、编辑、新增、发布状态管理。 -->
-=======
->>>>>>> f6542e7 (first-version)
     <el-card>
       <template #header>
         <div class="header-row">
@@ -113,10 +109,6 @@
 
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
-<<<<<<< HEAD
-// 知识管理脚本：加载列表、编辑弹窗、上传封面和提交保存。
-=======
->>>>>>> f6542e7 (first-version)
 import { ElMessage, ElMessageBox } from 'element-plus'
 import {
   addKnowledgeArticleRequest,
@@ -342,10 +334,6 @@ onMounted(async () => {
 
 <style scoped lang="scss">
 .knowledge-manage {
-<<<<<<< HEAD
-/* 知识管理样式：定义筛选区、表格和编辑弹窗布局。 */
-=======
->>>>>>> f6542e7 (first-version)
   .header-row {
     display: flex;
     justify-content: space-between;
