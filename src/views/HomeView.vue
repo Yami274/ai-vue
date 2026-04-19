@@ -10,8 +10,8 @@
           通过温和对话、情绪记录与个性化建议，帮助你更好地理解自己、照顾自己。
         </p>
         <div class="hero-actions">
-          <el-button type="primary" size="large" round>开始体验</el-button>
-          <el-button size="large" round plain>了解更多</el-button>
+          <el-button type="primary" size="large" round @click="handleStartExperience">开始体验</el-button>
+          <el-button size="large" round plain @click="handleGoKnowledge">知识库</el-button>
         </div>
       </div>
 
@@ -23,7 +23,34 @@
 </template>
 
 <script setup>
+import { useRouter } from 'vue-router'
+import { getStoredToken } from '../utils/request'
 import robotIcon from '../assets/images/机器人.png'
+
+const router = useRouter()
+
+const toLoginWithRedirect = (targetPath) => {
+  router.push({
+    path: '/auth/login',
+    query: { redirect: targetPath }
+  })
+}
+
+const handleStartExperience = () => {
+  if (getStoredToken()) {
+    router.push('/consultation')
+    return
+  }
+  toLoginWithRedirect('/consultation')
+}
+
+const handleGoKnowledge = () => {
+  if (getStoredToken()) {
+    router.push('/knowledge')
+    return
+  }
+  toLoginWithRedirect('/knowledge')
+}
 </script>
 
 <style scoped>

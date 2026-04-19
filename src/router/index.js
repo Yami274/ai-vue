@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { getStoredToken } from '../utils/request'
 import BackendLayout from '../components/BackendLayout.vue'
 import FrontendLayout from '../components/FrontendLayout.vue'
 import AuthLayout from '../components/AuthLayout.vue'
@@ -25,6 +26,7 @@ const routes = [
             },
             {
                 path: 'knowledge',
+                meta: { requiresAuth: true },
                 component: KnowledgeBaseView
             },
             {
@@ -92,6 +94,23 @@ const routes = [
 const router = createRouter({
     history: createWebHistory(),
     routes
+})
+
+router.beforeEach((to, from, next) => {
+    if (!to.meta?.requiresAuth) {
+        next()
+        return
+    }
+
+    if (getStoredToken()) {
+        next()
+        return
+    }
+
+    next({
+        path: '/auth/login',
+        query: { redirect: to.fullPath }
+    })
 })
 
 export default router

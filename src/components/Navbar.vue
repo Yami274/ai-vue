@@ -7,15 +7,7 @@
     <div class="flex-box">
       <span>欢迎你，</span>
       <span class="user-name">管理员</span>
-      <el-dropdown @command="handleCommand">
-        <span class="el-dropdown-link">账户操作</span>
-        <template #dropdown>
-          <el-dropdown-menu>
-            <el-dropdown-item command="profile">个人中心</el-dropdown-item>
-            <el-dropdown-item command="logout">退出登录</el-dropdown-item>
-          </el-dropdown-menu>
-        </template>
-      </el-dropdown>
+      <el-button type="danger" plain size="small" @click="handleLogout">退出登录</el-button>
     </div>
   </div>
 </template>
@@ -30,24 +22,18 @@ import { clearToken } from '../utils/request'
 const avatarUrl = avatarImage
 const router = useRouter()
 
-const handleCommand = async (command) => {
-  if (command === 'profile') {
-    ElMessage.info('个人中心功能待完善')
-    return
+const handleLogout = async () => {
+  try {
+    await adminLogoutRequest()
+  } catch {
+    // 退出接口失败时也允许本地登出，避免阻塞用户退出。
   }
 
-  if (command === 'logout') {
-    try {
-      await adminLogoutRequest()
-    } catch {
-      // 退出接口失败时也允许本地登出，避免阻塞用户退出。
-    }
-
-    clearToken()
-    ElMessage.success('已退出登录')
-    router.push('/auth/login')
-  }
+  clearToken()
+  ElMessage.success('已退出登录')
+  router.push('/auth/login')
 }
+
 </script>
 
 <style scoped lang="scss">

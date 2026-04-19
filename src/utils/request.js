@@ -1,5 +1,5 @@
 const DEFAULT_BASE_URL = 'http://localhost:1235/api'
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? '/api' : DEFAULT_BASE_URL)
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || DEFAULT_BASE_URL
 const DEFAULT_TIMEOUT = 15000
 const TOKEN_KEY = 'user_token'
 const USER_ROLE_KEY = 'user_role'
@@ -86,11 +86,19 @@ const withTimeout = async (promise, timeout = DEFAULT_TIMEOUT, controller) => {
   }
 }
 
+const extractErrorMessage = (payload, fallback = '请求失败') => {
+  if (!payload || typeof payload !== 'object') {
+    return fallback
+  }
+
+  return payload.msg || payload.message || payload.error || fallback
+}
+
 const normalizeResponse = (result) => {
   if (result && typeof result === 'object' && 'code' in result) {
     const successCodes = [0, 200, '0', '200']
     if (!successCodes.includes(result.code)) {
-      throw new Error(result.message || '请求失败')
+      throw new Error(extractErrorMessage(result, '请求失败'))
     }
   }
   return result
@@ -136,7 +144,7 @@ export const request = async ({
   const result = await response.json().catch(() => ({}))
 
   if (!response.ok) {
-    throw new Error(result.message || `请求失败(${response.status})`)
+    throw new Error(extractErrorMessage(result, `请求失败(${response.status})`))
   }
 
   return normalizeResponse(result)

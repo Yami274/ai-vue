@@ -81,18 +81,18 @@ const selectedSession = ref({})
 const query = reactive({
   currentPage: 1,
   size: 10,
-  emotionTag: 'ALL'
+  emotionTag: ''
 })
 
 const parseSessions = (res) => {
   const data = pickResponseData(res) || {}
   const list = data.records || data.list || data.items || (Array.isArray(data) ? data : [])
-  total.value = data.total || list.length || 0
+  total.value = data.total || data.count || list.length || 0
   sessions.value = list.map((item, idx) => ({
     ...item,
     id: item.id || item.sessionId || `session-${idx}`,
     title: item.sessionTitle || item.title || '未命名会话',
-    preview: item.lastMessage || item.summary || '暂无摘要'
+    preview: item.lastMessage || item.summary || item.preview || '暂无摘要'
   }))
 }
 
@@ -114,7 +114,13 @@ const parseMessages = (res) => {
 const loadSessions = async () => {
   try {
     sessionsLoading.value = true
-    const res = await getAdminConsultationSessionsRequest(query)
+    const params = {
+      currentPage: query.currentPage,
+      size: query.size,
+      ...(query.emotionTag ? { emotionTag: query.emotionTag } : {})
+    }
+
+    const res = await getAdminConsultationSessionsRequest(params)
     parseSessions(res)
     if (sessions.value.length > 0) {
       await handleSelectSession(sessions.value[0])
