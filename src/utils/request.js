@@ -1,4 +1,4 @@
-const DEFAULT_BASE_URL = 'http://159.75.169.224:1235/api'
+const DEFAULT_BASE_URL = 'http://localhost:1235/api'
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? '/api' : DEFAULT_BASE_URL)
 const DEFAULT_TIMEOUT = 15000
 const TOKEN_KEY = 'user_token'
